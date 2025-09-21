@@ -1,0 +1,87 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Pergunta {
+    private String enunciado;
+    private String[] alternativas;
+    private int respostaCorreta;
+
+    public Pergunta(String enunciado, String[] alternativas, int respostaCorreta) {
+        this.enunciado = enunciado;
+        this.alternativas = alternativas;
+        this.respostaCorreta = respostaCorreta;
+    }
+
+    public void mostrarPergunta() {
+        System.out.println(enunciado);
+        for (int i = 0; i < alternativas.length; i++) {
+            System.out.println((i + 1) + ". " + alternativas[i]);
+        }
+    }
+
+    public boolean verificarResposta(int resposta) {
+        return resposta == respostaCorreta + 1;
+    }
+
+    public String getRespostaCorreta() {
+        return alternativas[respostaCorreta];
+    }
+}
+
+class Quiz {
+    private ArrayList<Pergunta> perguntas = new ArrayList<>();
+    private int pontuacao = 0;
+
+    public void adicionarPergunta(Pergunta p) {
+        perguntas.add(p);
+    }
+
+    public void iniciar() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("=== Bem-vindo ao Quiz de POO ===\n");
+
+        for (int i = 0; i < perguntas.size(); i++) {
+            Pergunta p = perguntas.get(i);
+            System.out.println("Pergunta " + (i + 1) + ":");
+            p.mostrarPergunta();
+            System.out.print("Sua resposta: ");
+            int resposta = sc.nextInt();
+
+            if (p.verificarResposta(resposta)) {
+                System.out.println("✅ Correto!\n");
+                pontuacao++;
+            } else {
+                System.out.println("❌ Errado! Resposta certa: " + p.getRespostaCorreta() + "\n");
+            }
+        }
+
+        System.out.println("Fim do quiz! Pontuação: " + pontuacao + "/" + perguntas.size());
+        sc.close();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Quiz quiz = new Quiz();
+
+        quiz.adicionarPergunta(new Pergunta(
+            "Qual pilar da POO permite reutilizar código?",
+            new String[]{"Herança", "Encapsulamento", "Polimorfismo", "Abstração"},
+            0
+        ));
+
+        quiz.adicionarPergunta(new Pergunta(
+            "Qual pilar da POO esconde os detalhes internos de uma classe?",
+            new String[]{"Herança", "Encapsulamento", "Polimorfismo", "Abstração"},
+            1
+        ));
+
+        quiz.adicionarPergunta(new Pergunta(
+            "Qual pilar da POO permite múltiplas formas de comportamento?",
+            new String[]{"Herança", "Encapsulamento", "Polimorfismo", "Abstração"},
+            2
+        ));
+
+        quiz.iniciar();
+    }
+}
